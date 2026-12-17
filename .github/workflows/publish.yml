@@ -63,8 +63,10 @@ jobs:
           if release.get('name') != expected:
               raise SystemExit(f'Release title must be {expected}; do not repeat it in the description.')
           body = release.get('body') or ''
-          if not isinstance(body, str) or body.lstrip().splitlines()[:1] != ['> [!NOTE]']:
-              raise SystemExit('Release description must start with > [!NOTE], not a version heading.')
+          anchor = expected.replace('.', '_')
+          url = f'https://doydl.studio/pages/software-solutions/azauthlib/changelog/#{anchor}'
+          if body != url:
+              raise SystemExit(f'Release description must contain only {url}.')
           PY
       - name: Install release validation tools
         run: python -m pip install -e ".[dev]"
